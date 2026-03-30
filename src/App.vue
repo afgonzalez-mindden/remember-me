@@ -1,27 +1,55 @@
 <template>
-  <img alt="Vue logo" src="./assets/logo.png" />
-  <HelloWorld msg="Welcome to Your Vue.js + TypeScript App" />
+  <the-header></the-header>
+
+  <main>
+    <single-container>
+      <template #main>
+        <manage-view></manage-view>
+      </template>
+    </single-container>
+
+    <section>
+      <resources-list :resources="resources" />
+    </section>
+  </main>
 </template>
 
-<script lang="ts">
-import { defineComponent } from "vue";
-import HelloWorld from "./components/HelloWorld.vue";
+<script setup lang="ts">
+// Imports
+import { ref, reactive } from "vue";
 
-export default defineComponent({
-  name: "App",
-  components: {
-    HelloWorld,
+// Components
+import TheHeader from "./components/layout/TheHeader.vue";
+import ManageView from "./components/ManageView.vue";
+import ResourcesList from "./components/resources/ResourcesList.vue";
+
+// Interfaces
+import type Resource from "./interfaces/Resource.ts";
+
+// State variables
+const resources = reactive<Resource[]>([
+  {
+    id: 1,
+    title: "Vue Documentation",
+    description: "Official documentation from Vue",
+    url: "https://vuejs.org/guide/introduction.html",
   },
-});
+  {
+    id: 2,
+    title: "Nuxt Documentation",
+    description: "Official documentation from Nuxt",
+    url: "https://nuxt.com/docs/4.x/guide",
+  },
+]);
 </script>
 
 <style>
+@import "@/css/global.css";
+
 #app {
   font-family: Avenir, Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-align: center;
-  color: #2c3e50;
-  margin-top: 60px;
+  margin: 0;
 }
 </style>
