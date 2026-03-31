@@ -4,7 +4,9 @@
       <template #main>
         <div class="title">
           <h3>{{ title }}</h3>
-          <button type="button">Delete</button>
+          <default-button type="button" @click="deleteResource(props.id)"
+            >Delete</default-button
+          >
         </div>
         <p>{{ description }}</p>
         <a :href="url" target="_blank">View Resource</a>
@@ -14,12 +16,21 @@
 </template>
 
 <script setup lang="ts">
-import SingleContainer from "@/components/UI/SingleContainer.vue";
-const props = defineProps({
-  title: String,
-  description: String,
-  url: String,
+// Imports
+import { inject } from "vue";
+
+// Injections
+type DeleteResource = (resourceId: number) => void;
+const deleteResource = inject<DeleteResource>("deleteResource", () => {
+  console.warn("No se encontró la función para borrar.");
 });
+
+const props = defineProps<{
+  id: number;
+  title: string;
+  description: string;
+  url: string;
+}>();
 </script>
 
 <style scoped>

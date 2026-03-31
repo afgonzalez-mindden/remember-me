@@ -37,3 +37,16 @@ button {
   border-radius: 5px;
   cursor: pointer;
 }
+
+input,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  border-radius: 5px;
+  border: 1px solid #afafaf;
+  padding: 5px;
+}
+
+textarea {
+  resize: vertical;
+}
